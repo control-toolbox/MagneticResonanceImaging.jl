@@ -17,7 +17,7 @@ corresponds at the final time to zero magnetization of the spin.
 
     ```math
         \inf t_f, 
-        \quad \text{s.t.} \quad u(\cdot) \in \mathcal{U}, \quad 
+        \quad \text{s.t.} \quad u(\cdot) \in \mathscr{U}, \quad 
         t_f \ge 0 \quad \text{and} \quad q(t_f, N, u(\cdot)) = O,
     ```
 
@@ -81,21 +81,18 @@ using Suppressor # to suppress warnings
 Let us first define the parameters with the two vector fields $F_0$ and $F_1$.
 
 ```@example main
-import OptimalControl: ⋅
-⋅(a::Number, b::Number) = a*b
-
 # Blood case
 T1 = 1.35 # s
 T2 = 0.05
 
-ω = 2π⋅32.3 # Hz
-γ = 1/(ω⋅T1)
-Γ = 1/(ω⋅T2)
+ω = 2π*32.3 # Hz
+γ = 1/(ω*T1)
+Γ = 1/(ω*T2)
 
 δ = γ - Γ
 zs = γ / 2δ # ordinate of the horizontal singular line
 
-F0(y, z) = [-Γ⋅y, γ⋅(1-z)]
+F0(y, z) = [-Γ*y, γ*(1-z)]
 F1(y, z) = [-z, y]
 
 q0 = [0, 1] # initial state: the North pole
@@ -135,7 +132,7 @@ nothing # hide
 
 We start to solve the problem with a direct method. The problem is transcribed into a NLP optimization problem by OptimalControl. The NLP problem is then solved by the well-known solver Ipopt thanks to NLPModelsIpopt.
 
-We first start with a coarse grid, with only 100 points. We provide an init consistent with a solution in the domain $y \le 0$.
+We first start with a coarse grid, with only 100 points. We provide an init consistent with a solution in the domain $y \le 0$, with a rough value of the final time: from other initial guesses, the solver may converge to a local solution with a larger final time.
 
 ```@example main
 using NLPModelsIpopt
@@ -143,7 +140,7 @@ N = 100
 sol = solve(
     ocp; 
     grid_size=N, 
-    init=(state=[-0.5, 0.0], ), 
+    init=(state=[-0.1, 0.0], variable=40), 
     scheme=:gauss_legendre_2, 
     print_level=4
 )
@@ -154,7 +151,7 @@ Then, we plot the solution thanks to Plots.
 
 ```@example main
 using Plots
-plt = plot(sol; size=(700, 500), label="N = "*string(N))
+plt = plot(sol, :state, :costate, :control; size=(700, 500), label="N = "*string(N))
 ```
 
 This rough approximation is then refine on a finer grid of 1000 points. This two steps resolution
@@ -176,66 +173,60 @@ nothing # hide
 We can compare both solutions. The BSBS structure is revealed even if the second bang arc is not clearly demonstrated.
 
 ```@example main
-plot!(plt, direct_sol; label="N = "*string(N), color=2)
+plot!(plt, direct_sol, :state, :costate, :control; label="N = "*string(N), color=2)
 ```
 
-!!! note "Code for plotting in the Bloch ball"
+::: details Code for plotting in the Bloch ball
 
-    We define a custom plot function for plotting the solution inside the Bloch ball.
+We define a custom plot function for plotting the solution inside the Bloch ball.
 
-    ```@raw html
-    <details><summary>Click to unfold and get the code of the custom plot function.</summary>
-    ```
+```@example main
+using Plots.PlotMeasures
+function spin_plot(sol; kwargs...)
 
-    ```@example main
-    using Plots.PlotMeasures
-    function spin_plot(sol; kwargs...)
+    y2 = cos(asin(zs))
+    y1 = -y2
 
-        y2 = cos(asin(zs))
-        y1 = -y2
+    t = time_grid(sol)
+    q = state(sol)
+    y = t -> q(t)[1]
+    z = t -> q(t)[2]
+    u = control(sol)
 
-        t = time_grid(sol)
-        q = state(sol)
-        y = t -> q(t)[1]
-        z = t -> q(t)[2]
-        u = control(sol)
+    # styles
+    Bloch_ball_style = (seriestype=[:shape, ], color=:grey, linecolor=:black, 
+        legend=false, fillalpha=0.1, aspect_ratio=1)
+    state_style = (label=:none, linewidth=2, color=1)
+    initial_point_style = (seriestype=:scatter, color=:1, linewidth=0)
+    axis_style = (color=:black, linewidth=0.5)
+    control_style = (label=:none, linewidth=2, color=1)
 
-        # styles
-        Bloch_ball_style = (seriestype=[:shape, ], color=:grey, linecolor=:black, 
-            legend=false, fillalpha=0.1, aspect_ratio=1)
-        state_style = (label=:none, linewidth=2, color=1)
-        initial_point_style = (seriestype=:scatter, color=:1, linewidth=0)
-        axis_style = (color=:black, linewidth=0.5)
-        control_style = (label=:none, linewidth=2, color=1)
+    # state trajectory in the Bloch ball
+    θ = LinRange(0, 2π, 100)
+    state_plt = plot(cos.(θ), sin.(θ); Bloch_ball_style...) # Bloch ball
+    plot!(state_plt, [-1, 1], [ 0,  0]; axis_style...)      # horizontal axis 
+    plot!(state_plt, [ 0, 0], [-1,  1]; axis_style...)      # vertical axis
+    plot!(state_plt, [y1, y2], [zs, zs]; linestyle=:dash, axis_style...) # singular line
+    plot!(state_plt, y.(t), z.(t); state_style...)
+    plot!(state_plt, [0], [1]; initial_point_style...)
+    plot!(state_plt; xlims=(-1.1, 0.1), ylims=(-0.1, 1.1), xlabel="y", ylabel="z")
 
-        # state trajectory in the Bloch ball
-        θ = LinRange(0, 2π, 100)
-        state_plt = plot(cos.(θ), sin.(θ); Bloch_ball_style...) # Bloch ball
-        plot!(state_plt, [-1, 1], [ 0,  0]; axis_style...)      # horizontal axis 
-        plot!(state_plt, [ 0, 0], [-1,  1]; axis_style...)      # vertical axis
-        plot!(state_plt, [y1, y2], [zs, zs]; linestyle=:dash, axis_style...) # singular line
-        plot!(state_plt, y.(t), z.(t); state_style...)
-        plot!(state_plt, [0], [1]; initial_point_style...)
-        plot!(state_plt; xlims=(-1.1, 0.1), ylims=(-0.1, 1.1), xlabel="y", ylabel="z")
+    # control
+    control_plt = plot(legend=false)
+    plot!(control_plt, [ 0, t[end]], [1,  1]; linestyle=:dash, axis_style...) # upper bound
+    plot!(control_plt, [ 0, t[end]], [0,  0]; linestyle=:dash, axis_style...)
+    plot!(control_plt, [ 0, 0], [-0.1,  1.1]; axis_style...)
+    plot!(control_plt, [ t[end], t[end]], [-0.1,  1.1]; axis_style...)
+    plot!(control_plt, t, u.(t); control_style...)
+    plot!(control_plt; ylims=(-0.1, 1.1), xlabel="t", ylabel="u")
 
-        # control
-        control_plt = plot(legend=false)
-        plot!(control_plt, [ 0, t[end]], [1,  1]; linestyle=:dash, axis_style...) # upper bound
-        plot!(control_plt, [ 0, t[end]], [0,  0]; linestyle=:dash, axis_style...)
-        plot!(control_plt, [ 0, 0], [-0.1,  1.1]; axis_style...)
-        plot!(control_plt, [ t[end], t[end]], [-0.1,  1.1]; axis_style...)
-        plot!(control_plt, t, u.(t); control_style...)
-        plot!(control_plt; ylims=(-0.1, 1.1), xlabel="t", ylabel="u")
+    return plot(state_plt, control_plt; layout=(1, 2), leftmargin=15px, bottommargin=15px, kwargs...)
 
-        return plot(state_plt, control_plt; layout=(1, 2), leftmargin=15px, bottommargin=15px, kwargs...)
+end
+nothing # hide
+```
 
-    end
-    nothing # hide
-    ```
-
-    ```@raw html
-    </details>
-    ```
+:::
 
 Below, we plot the solution inside the Bloch ball. The first bang arc drives the trajectory to the horizontal singular line $z = \gamma / (2\delta)$, shown as a dashed line. The second bang arc is very short, which makes it difficult to capture accurately unless the grid is sufficiently fine. In the next section, we introduce an indirect method to refine this approximation.
 
@@ -297,7 +288,7 @@ where $\{H_0, H_1\}$ is the Poisson bracket of $H_0$ and $H_1$.
         [F_0,F_1] \coloneqq  F_0 \cdot F_1 - F_1 \cdot F_0,
     ```
 
-    with $(F_0 \cdot F_1)(x) = \mathrm{d} F_1(x) \cdot F_0(x)$. The *Lie derivative* $\mathcal{L}_{F_0} f$ of $f$ along $F_0$ is simply written $F_0\cdot f$. Denoting $H_0$, $H_1$ the Hamiltonian lifts of $F_0$, $F_1$, then the *Poisson bracket* of $H_0$ and $H_1$ is
+    with $(F_0 \cdot F_1)(x) = \mathrm{d} F_1(x) \cdot F_0(x)$. The *Lie derivative* $\mathscr{L}_{F_0} f$ of $f$ along $F_0$ is simply written $F_0\cdot f$. Denoting $H_0$, $H_1$ the Hamiltonian lifts of $F_0$, $F_1$, then the *Poisson bracket* of $H_0$ and $H_1$ is
     
     ```math
         \{H_0,H_1\}  \coloneqq  \vec{H_0} \cdot H_1.
@@ -305,58 +296,52 @@ where $\{H_0, H_1\}$ is the Poisson bracket of $H_0$ and $H_1$.
 
     We also use the notation $H_{01}$ (resp. $F_{01}$) to write the bracket $\{H_0,H_1\}$ (resp. $[F_0,F_1]$) and so forth. Besides, since $H_0$, $H_1$ are Hamiltonian lifts, we have $\{H_0,H_1\}= p \cdot [F_0,F_1]$.
 
-!!! note "Code for plotting the switching function and its derivative"
+::: details Code for plotting the switching function and its derivative
 
-    We define a function for plotting the switching function $t \mapsto H_1(q(t), p(t))$ and its derivative along the solution computed by the direct method.
+We define a function for plotting the switching function $t \mapsto H_1(q(t), p(t))$ and its derivative along the solution computed by the direct method.
 
-    ```@raw html
-    <details><summary>Click to unfold and get the code of the function.</summary>
-    ```
+```@example main
+function switching_plot(sol, H1, H01; kwargs...)
 
-    ```@example main
-    function switching_plot(sol, H1, H01; kwargs...)
+    t  = time_grid(sol) 
+    u  = control(sol)
+    q  = state(sol)
+    p  = costate(sol)
+    tf = t[end]
+    φ(t) = H1(q(t), p(t))       # switching function
+    dφ(t) = H01(q(t), p(t))     # derivative of the switching function
 
-        t  = time_grid(sol) 
-        u  = control(sol)
-        q  = state(sol)
-        p  = costate(sol)
-        tf = t[end]
-        φ(t) = H1(q(t), p(t))       # switching function
-        dφ(t) = H01(q(t), p(t))     # derivative of the switching function
+    # styles 
+    axis_style = (color=:black, linewidth=0.5, label=false)
+    control_style = (label=:none, linewidth=2, color=1)
 
-        # styles 
-        axis_style = (color=:black, linewidth=0.5, label=false)
-        control_style = (label=:none, linewidth=2, color=1)
+    # switching function 
+    switching_plt = plot()
+    plot!(switching_plt, [0, tf], [0, 0]; axis_style...)
+    plot!(switching_plt, t, φ, label="H1(q(t), p(t))", xlabel="t", linewidth=2)
+    plot!(switching_plt; xlims=(0, tf))
 
-        # switching function 
-        switching_plt = plot()
-        plot!(switching_plt, [0, tf], [0, 0]; axis_style...)
-        plot!(switching_plt, t, φ, label="H1(q(t), p(t))", xlabel="t", linewidth=2)
-        plot!(switching_plt; xlims=(0, tf))
+    # derivative of the switching function 
+    dswitching_plt = plot()
+    plot!(dswitching_plt, [0, tf], [0, 0]; axis_style...)
+    plot!(dswitching_plt, t, dφ, label="H01(q(t), p(t))", xlabel="t", linewidth=2)
+    plot!(dswitching_plt; xlims=(0, tf))
 
-        # derivative of the switching function 
-        dswitching_plt = plot()
-        plot!(dswitching_plt, [0, tf], [0, 0]; axis_style...)
-        plot!(dswitching_plt, t, dφ, label="H01(q(t), p(t))", xlabel="t", linewidth=2)
-        plot!(dswitching_plt; xlims=(0, tf))
+    # control 
+    control_plt = plot(legend=false)
+    plot!(control_plt, [ 0, t[end]], [1,  1]; linestyle=:dash, axis_style...) # upper bound 
+    plot!(control_plt, [ 0, t[end]], [0,  0]; linestyle=:dash, axis_style...)
+    plot!(control_plt, [ 0, 0], [-0.1,  1.1]; axis_style...)
+    plot!(control_plt, [ t[end], t[end]], [-0.1,  1.1]; axis_style...)
+    plot!(control_plt, t, u.(t); control_style...)
+    plot!(control_plt; ylims=(-0.1, 1.1), xlabel="t", ylabel="u")
 
-        # control 
-        control_plt = plot(legend=false)
-        plot!(control_plt, [ 0, t[end]], [1,  1]; linestyle=:dash, axis_style...) # upper bound 
-        plot!(control_plt, [ 0, t[end]], [0,  0]; linestyle=:dash, axis_style...)
-        plot!(control_plt, [ 0, 0], [-0.1,  1.1]; axis_style...)
-        plot!(control_plt, [ t[end], t[end]], [-0.1,  1.1]; axis_style...)
-        plot!(control_plt, t, u.(t); control_style...)
-        plot!(control_plt; ylims=(-0.1, 1.1), xlabel="t", ylabel="u")
+    return plot(switching_plt, dswitching_plt, control_plt; layout=(3, 1), kwargs...)
+end
+nothing # hide
+```
 
-        return plot(switching_plt, dswitching_plt, control_plt; layout=(3, 1), kwargs...)
-    end
-    nothing # hide
-    ```
-
-    ```@raw html
-    </details>
-    ```
+:::
 
 We can notice on the plots below that maximisation condition from the PMP is not satisfied. We can see that the switching function becomes negative along the first bang arc but there is no switching from the control plot. Besides, we can see that along the first singular arc, the switching function is not always zero.
 
@@ -419,7 +404,7 @@ end # hide
 # Controls
 u0 = 0                   # off control: vertical singular line
 u1 = 1                   # positive bang control
-us(y) = γ⋅(2Γ−γ)/(2δ⋅y)  # singular control: horizontal line
+us(y) = γ*(2Γ−γ)/(2δ*y)  # singular control: horizontal line
 
 # Flows
 options = (abstol=1e-14, reltol=1e-10)
@@ -456,12 +441,14 @@ function shoot!(s, pz0, t1, t2, t3, tf, q1, p1, q2, p2, q3, p3)
 
     p0 = [-1, pz0]
 
-    q1_, p1_ = f1(t0, q0, p0, t1)
-    q2_, p2_ = fs(t1, q1, p1, t2)
-    q3_, p3_ = f1(t2, q2, p2, t3)
-    qf , pf  = f0(t3, q3, p3, tf)
+    # unsafe=true: the integration may fail far from the solution, as at the initial
+    # guess below; this shows in the residual instead of stopping the solver
+    q1_, p1_ = f1(t0, q0, p0, t1; variable=tf, unsafe=true)
+    q2_, p2_ = fs(t1, q1, p1, t2; variable=tf, unsafe=true)
+    q3_, p3_ = f1(t2, q2, p2, t3; variable=tf, unsafe=true)
+    qf , pf  = f0(t3, q3, p3, tf; variable=tf, unsafe=true)
 
-    s[1] = - p1[1] ⋅ zs + p1[2] ⋅ q1[1]   # H1 = H01 = 0 on the horizontal
+    s[1] = - p1[1] * zs + p1[2] * q1[1]   # H1 = H01 = 0 on the horizontal
     s[2] = q1[2] - zs                     # singular line, z=zs
     s[3] = p3[1]                          # H1 = H01 = 0 on the vertical
     s[4] = q3[1]                          # singular line, y=0
@@ -486,7 +473,7 @@ We can see below from the norm of the shooting function that the initial guess i
 ```@example main
 # we refine the initial guess to make the Newton solver converge
 q1[2] = zs
-p1[2] = p1[1] ⋅ zs / q1[1]
+p1[2] = p1[1] * zs / q1[1]
 
 # Norm of the shooting function at initial guess
 using LinearAlgebra: norm
@@ -586,7 +573,7 @@ Let us plot the solution from the indirect method. We can notice that the second
 f = f1 * (t1, fs) * (t2, f1) * (t3, f0)
 
 # computation of the solution: state, costate, control
-indirect_sol = f((t0, tf), q0, [-1, pz0])
+indirect_sol = f((t0, tf), q0, [-1, pz0]; variable=tf)
 
 # plot in the Bloch ball
 spin_plot(indirect_sol; size=(800, 400))
