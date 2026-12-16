@@ -1430,7 +1430,7 @@ version = "0.5.17"
 [[deps.MagneticResonanceImaging]]
 path = "/home/runner/work/MagneticResonanceImaging.jl/MagneticResonanceImaging.jl"
 uuid = "93e74489-f9a4-430a-8db2-2b89ccbb1b9e"
-version = "0.4.0"
+version = "0.5.0"
 
 [[deps.Markdown]]
 deps = ["Base64", "JuliaSyntaxHighlighting", "StyledStrings"]
@@ -2027,9 +2027,9 @@ version = "2025.9.18+1"
 
 [[deps.SciMLBase]]
 deps = ["ADTypes", "Accessors", "Adapt", "ArrayInterface", "CommonSolve", "ConstructionBase", "Distributed", "DocStringExtensions", "EnumX", "FindFirstFunctions", "FunctionWrappersWrappers", "IteratorInterfaceExtensions", "LinearAlgebra", "Logging", "LoggingExtras", "Markdown", "PreallocationTools", "PrecompileTools", "Preferences", "Printf", "Random", "RecipesBase", "RecursiveArrayTools", "RuntimeGeneratedFunctions", "SciMLLogging", "SciMLOperators", "SciMLPublic", "SciMLStructures", "StaticArraysCore", "Statistics", "SymbolicIndexingInterface"]
-git-tree-sha1 = "4b60fbc135ed36f3eb2d59f4859354d1f25e51fa"
+git-tree-sha1 = "81fc82b0ca0de9b1928df4fafa0ff17446a7e8b4"
 uuid = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
-version = "3.59.0"
+version = "3.59.1"
 
     [deps.SciMLBase.extensions]
     SciMLBaseChainRulesCoreExt = "ChainRulesCore"
