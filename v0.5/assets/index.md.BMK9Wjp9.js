@@ -5,9 +5,9 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  Official https://julialang.org release</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Platform Info:</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  OS: Linux (x86_64-linux-gnu)</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 4 × INTEL(R) XEON(R) PLATINUM 8573C</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 4 × Intel(R) Xeon(R) 6975P-C</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  WORD_SIZE: 64</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, sapphirerapids)</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, graniterapids)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  GC: Built with stock GC</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Environment:</span></span>
@@ -18,7 +18,7 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4710194d] DocumenterVitepress v0.3.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f6369f11] ForwardDiff v1.5.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4854310b] MINPACK v1.3.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [93e74489] MagneticResonanceImaging v0.5.0 \`~/work/MagneticResonanceImaging.jl/MagneticResonanceImaging.jl\`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [93e74489] MagneticResonanceImaging v0.5.1 \`~/work/MagneticResonanceImaging.jl/MagneticResonanceImaging.jl\`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f4238b75] NLPModelsIpopt v0.11.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8913a72c] NonlinearSolve v4.32.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.1</span></span>
@@ -64,7 +64,7 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [864edb3b] DataStructures v0.19.7</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [e2d170a0] DataValueInterfaces v1.0.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8bb1440f] DelimitedFiles v1.9.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2b5f629d] DiffEqBase v7.23.1</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2b5f629d] DiffEqBase v7.23.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [163ba53b] DiffResults v1.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b552c78f] DiffRules v1.18.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a0c0ee7d] DifferentiationInterface v0.7.22</span></span>
@@ -105,7 +105,7 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [63c18a36] KernelAbstractions v0.9.48</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ba0b0d4f] Krylov v0.10.13</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2faa5264] LHLFactorization v2.2.3</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [929cbde3] LLVM v10.11.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [929cbde3] LLVM v10.12.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b964fa9f] LaTeXStrings v1.4.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [23fbe1c1] Latexify v0.16.18</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0e77f7df] LazilyInitializedFields v1.3.0</span></span>
@@ -118,7 +118,7 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4854310b] MINPACK v1.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d8e11817] MLStyle v0.4.17</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1914dd2f] MacroTools v0.5.17</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [93e74489] MagneticResonanceImaging v0.5.0 \`~/work/MagneticResonanceImaging.jl/MagneticResonanceImaging.jl\`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [93e74489] MagneticResonanceImaging v0.5.1 \`~/work/MagneticResonanceImaging.jl/MagneticResonanceImaging.jl\`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d0879d2d] MarkdownAST v0.1.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bb5d69b7] MaybeInplace v0.1.8</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [442fdcdd] Measures v0.3.3</span></span>
@@ -136,14 +136,14 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bac558e1] OrderedCollections v2.0.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1dea7af3] OrdinaryDiffEq v7.8.2</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [6ad6398a] OrdinaryDiffEqBDF v2.4.15</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bbf590c4] OrdinaryDiffEqCore v4.20.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [6ad6398a] OrdinaryDiffEqBDF v2.4.17</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bbf590c4] OrdinaryDiffEqCore v4.21.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [50262376] OrdinaryDiffEqDefault v2.6.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4302a76b] OrdinaryDiffEqDifferentiation v3.13.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [127b3ac7] OrdinaryDiffEqNonlinearSolve v2.10.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [43230ef6] OrdinaryDiffEqRosenbrock v2.7.5</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b4bd8bb3] OrdinaryDiffEqRosenbrockTableaus v2.4.2</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2d112036] OrdinaryDiffEqSDIRK v2.9.10</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2d112036] OrdinaryDiffEqSDIRK v2.9.11</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b1df2697] OrdinaryDiffEqTsit5 v2.1.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [79d7bb75] OrdinaryDiffEqVerner v2.4.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d96e819e] Parameters v0.13.1</span></span>
@@ -160,13 +160,13 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a3311ec8] ReactantCore v0.1.28</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [3cdcf5f2] RecipesBase v1.4.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [01d81517] RecipesPipeline v0.6.12</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [731186ca] RecursiveArrayTools v4.6.1</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [731186ca] RecursiveArrayTools v4.6.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [189a3867] Reexport v1.2.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2792f1a3] RegistryInstances v0.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [05181044] RelocatableFolders v1.0.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ae029012] Requires v1.3.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [9fe22ead] RespecializeParams v1.3.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [37e2e3b7] ReverseDiff v1.18.12</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [37e2e3b7] ReverseDiff v1.18.13</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7e49a35a] RuntimeGeneratedFunctions v0.5.27</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0bca4576] SciMLBase v3.59.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [19f34311] SciMLJacobianOperators v0.1.20</span></span>
@@ -196,7 +196,7 @@ import{_ as t,o as i,c as l,ao as a,j as e,a as n}from"./chunks/framework.CqY6oB
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [892a3eda] StringManipulation v0.6.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ec057cc2] StructUtils v2.12.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [fd094767] Suppressor v0.2.8</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2efcf032] SymbolicIndexingInterface v0.3.56</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2efcf032] SymbolicIndexingInterface v0.3.57</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [3783bdb8] TableTraits v1.0.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bd369af6] Tables v1.14.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [62fd8b95] TensorCore v0.1.1</span></span>
