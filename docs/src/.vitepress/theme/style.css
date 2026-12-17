@@ -358,3 +358,15 @@ mjx-container svg path {
   font-size: 0.9em;
   color: var(--vp-c-text-2);
 }
+
+/* The site name is wider than the sidebar, and the navbar does not wrap by default: let it
+   go on two lines instead of running over the sidebar toggle button. */
+@media (min-width: 960px) {
+  .VPNavBar.has-sidebar .VPNavBarTitle .title {
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .VPNavBarTitle .logo {
+    flex-shrink: 0;
+  }
+}
