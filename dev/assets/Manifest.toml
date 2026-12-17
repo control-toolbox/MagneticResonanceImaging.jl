@@ -1430,7 +1430,7 @@ version = "0.5.17"
 [[deps.MagneticResonanceImaging]]
 path = "/home/runner/work/MagneticResonanceImaging.jl/MagneticResonanceImaging.jl"
 uuid = "93e74489-f9a4-430a-8db2-2b89ccbb1b9e"
-version = "0.5.0"
+version = "0.5.1"
 
 [[deps.Markdown]]
 deps = ["Base64", "JuliaSyntaxHighlighting", "StyledStrings"]
